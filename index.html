@@ -1,18 +1,142 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e8e1d4"><meta name="description" content="Entre Becos. Uma exposição virtual a céu aberto, inspirada na arquitetura da Vila Prudente, em São Paulo."><title>Entre Becos — Exposição virtual</title><link rel="stylesheet" href="style.css"><script src="assets/aframe.min.js"></script><script src="artworks.js"></script><script defer src="app.js"></script></head>
-<body>
-<a-scene id="scene" embedded renderer="antialias: true; colorManagement: true; precision: mediump; maxCanvasWidth: 2560; maxCanvasHeight: 1600" shadow="type: pcfsoft" vr-mode-ui="enabled:false" loading-screen="enabled:false" background="color:#c9d9dc" fog="type:linear; color:#c9d9dc; near:22; far:65" cursor="rayOrigin:mouse; fuse:false" raycaster="objects:.art-hit; far:20">
-<a-entity id="architecture"></a-entity><a-entity id="exhibition"></a-entity>
-<a-light type="ambient" color="#ebeee6" intensity="0.85"></a-light>
-<a-light type="directional" color="#ffe1a0" intensity="2.1" position="-4 12 6" cast-shadow="true" shadow-camera-left="-15" shadow-camera-right="15" shadow-camera-top="25" shadow-camera-bottom="-25" shadow-map-width="2048" shadow-map-height="2048"></a-light>
-<a-entity id="rig" position="0 1.65 4"><a-camera id="camera" position="0 0 0" rotation="0 -22 0" fov="68" wasd-controls="enabled:false" look-controls="enabled:false; touchEnabled:true; magicWindowTrackingEnabled:false"></a-camera></a-entity>
-</a-scene>
-<div class="vignette"></div>
-<header><a class="wordmark" href="./" aria-label="Entre Becos, início">entre becos<span>GALERIA VIRTUAL</span></a><button class="about-button" id="about">Sobre a exposição <span>↗</span></button></header>
-<main id="intro"><div class="eyebrow"><span class="sun">✳</span> ARTE, TERRITÓRIO E MEMÓRIA</div><h1>Entre<br><em>Becos.</em></h1><p>Há arte nos caminhos.<br>E histórias em cada parede.</p><button id="enter" class="primary">Entrar na exposição <span>↗</span></button><div class="intro-note">Uma caminhada virtual pela Vila Prudente.<br>São Paulo, Brasil <span>23°35′ S · 46°35′ O</span></div></main>
-<div id="intro-footer"><span>EXPOSIÇÃO A CÉU ABERTO</span><span>03 OBRAS <i>·</i> UM TERRITÓRIO</span><span class="scroll-hint">3D INTERATIVO <span>◉</span></span></div>
-<section id="tour" hidden aria-label="Visita à exposição"><div class="tour-top"><span class="live-dot"></span> VISITA VIRTUAL <span id="motion-hint">Arraste para olhar ao redor</span></div><div class="tour-caption"><span id="point-number" class="eyebrow">PONTO 01 / 03</span><h2 id="point-title">O cotidiano entre becos</h2><button id="view-art">Ver obra e detalhes <span>↗</span></button></div><nav class="tour-nav" aria-label="Pontos da exposição"><button id="prev" aria-label="Ponto anterior">← <span>Anterior</span></button><div id="steps"></div><button id="next"><span>Próximo</span> →</button></nav><button id="home" class="home">↖ Voltar ao início</button></section>
-<div id="status" role="status">Preparando o espaço…</div>
-<dialog id="art-modal" aria-labelledby="art-title"><button class="close" data-close aria-label="Fechar obra">×</button><div class="art-layout"><div id="art-image-wrap"><img id="art-image" alt=""><div id="missing-art"><span>IMAGEM ORIGINAL PENDENTE</span><strong id="missing-name"></strong><p>O arquivo desta obra ainda não foi anexado.</p><label class="upload">Carregar imagem original<input id="upload" type="file" accept="image/png,image/jpeg"></label><small>A imagem fica apenas nesta sessão do navegador.</small></div></div><div class="art-info"><span id="art-index" class="eyebrow"></span><h2 id="art-title"></h2><p id="art-description"></p><dl><div><dt>Artista</dt><dd id="art-artist"></dd></div><div><dt>Técnica</dt><dd id="art-technique"></dd></div><div><dt>Ano</dt><dd id="art-year"></dd></div></dl><p class="provisional">Títulos e textos curatoriais provisórios, editáveis. Dados de autoria e data aguardam confirmação.</p></div></div></dialog>
-<dialog id="about-modal" aria-labelledby="about-title"><button class="close" data-close aria-label="Fechar informações">×</button><div class="about-content"><span class="eyebrow">UM TERRITÓRIO, MUITOS OLHARES</span><h2 id="about-title">A arte encontra<br>o caminho.</h2><p>Entre Becos propõe uma exposição a céu aberto: três obras, três pausas, um percurso. As paredes da comunidade tornam-se suporte para encontros entre cotidiano, memória e espiritualidade.</p><p>O ambiente 3D é uma interpretação arquitetônica provisória inspirada no briefing sobre a Vila Prudente, São Paulo. As fotografias fornecidas orientaram os tijolos aparentes, a fiação aérea, o reboco e a paleta das fachadas. A composição espacial é interpretativa e não reproduz um endereço específico.</p><hr><p><strong>Como visitar</strong><br>Use Anterior e Próximo para percorrer o beco. Arraste com o mouse ou o dedo para olhar ao redor. Clique no quadro ou em “Ver obra e detalhes”. Feche com × ou Escape.</p><p class="provisional">Desenvolvido com auxílio de IA: código, cenário procedural, interface e textos curatoriais provisórios. Nenhuma obra original foi gerada ou recriada.</p></div></dialog>
-<noscript>Ative o JavaScript para entrar na galeria virtual.</noscript></body></html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfólio de Júlio César de Barros, artista visual e designer da Vila Prudente, São Paulo.">
+  <meta name="theme-color" content="#F8EFE7">
+  <title>JCDAVP — Júlio César de Barros</title>
+  <link rel="icon" href="assets/marca.svg" type="image/svg+xml">
+  <link rel="preload" href="vendor/josefin.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/site.js"></script>
+</head>
+<body id="inicio">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="header shell">
+    <a class="brand" href="#inicio" aria-label="JCDAVP, início">JCDAVP<span>.</span></a>
+    <nav aria-label="Menu principal">
+      <a href="#projetos">Projetos</a><a href="#galeria">Galeria virtual</a><a href="#sobre">Sobre mim</a><a href="#contato">Contato</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <section class="hero shell" aria-labelledby="artist-name">
+      <div class="hero-copy">
+        <p class="label hero-kicker"><span></span> Portfólio artístico</p>
+        <h1 id="artist-name">Júlio César<br>de Barros<span>.</span></h1>
+        <p class="hero-description">Artista visual e designer independente.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projetos">Explorar portfólio</a>
+          <a class="text-link" href="#galeria">Galeria virtual</a>
+        </div>
+        <div class="hero-place"><span>Vila Prudente</span><span>São Paulo, Brasil</span></div>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-art"><img src="assets/beco.png" alt="Ilustração de uma viela com uma figura sentada, em moldura dourada ornamentada" width="1254" height="1254" fetchpriority="high"></div>
+        <figcaption><span>Beco urbano em moldura dourada</span><span>Obra em destaque</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="projects shell section" id="projetos" aria-labelledby="projects-title">
+      <div class="section-heading"><h2 id="projects-title">Projetos<span>.</span></h2><span class="label">Obras selecionadas</span></div>
+      <div id="project-grid" class="project-grid"></div>
+      <noscript>Ative o JavaScript para acessar as fichas das obras.</noscript>
+    </section>
+
+    <section class="gallery" id="galeria" aria-labelledby="gallery-title">
+      <div class="shell section">
+        <div class="section-heading"><h2 id="gallery-title">Galeria virtual<span>.</span></h2><span class="label">Vila Prudente, São Paulo</span></div>
+        <div class="gallery-intro">
+          <p>Quatro obras expostas ao longo de um percurso tridimensional pelas vielas da Vila Prudente.</p>
+          <p>Uma interpretação da arquitetura do território construída a partir de fotografias e registros em vídeo.</p>
+        </div>
+        <div class="gallery-stage" id="gallery-stage">
+          <div class="gallery-cover" id="gallery-cover">
+            <img id="gallery-poster" src="assets/viela.jpg" alt="" width="840" height="600" loading="lazy">
+            <div class="gallery-entry"><h3>Entre vielas</h3><button class="button primary" id="start-gallery">Entrar na galeria</button><p id="gallery-status" role="status"></p></div>
+          </div>
+          <div id="scene-host" tabindex="0" aria-label="Vista tridimensional da galeria" hidden></div>
+          <div id="move-pad" class="move-pad" role="group" aria-label="Controles de movimento" hidden>
+            <button type="button" data-move="forward" aria-label="Avançar">↑</button>
+            <button type="button" data-move="left" aria-label="Mover à esquerda">←</button>
+            <button type="button" data-move="back" aria-label="Recuar">↓</button>
+            <button type="button" data-move="right" aria-label="Mover à direita">→</button>
+          </div>
+        </div>
+        <div class="gallery-tools" id="gallery-tools" hidden>
+          <label for="gallery-stop">Pontos de visita
+            <select id="gallery-stop"><option value="start">Início do percurso</option></select>
+          </label>
+          <button type="button" id="reset-gallery">Voltar ao início</button>
+          <button type="button" id="gallery-settings">Instruções e ajustes</button>
+        </div>
+        <p class="gallery-caption">Reconstrução interpretativa da Favela da Vila Prudente.</p>
+      </div>
+    </section>
+
+    <section class="about shell section" id="sobre" aria-labelledby="about-title">
+      <div class="section-heading"><h2 id="about-title">Sobre mim<span>.</span></h2><span class="label">JCDAVP</span></div>
+      <div class="about-grid">
+        <figure class="portrait"><img src="assets/artista.jpg" alt="Retrato de Júlio César de Barros" loading="lazy"><figcaption class="label">Júlio César de Barros</figcaption></figure>
+        <article class="bio">
+          <h3>Júlio César<br>de Barros<span>.</span></h3>
+          <p class="bio-lead">Artista visual, designer e capoeirista nascido na Favela da Vila Prudente, em São Paulo.</p>
+          <div class="bio-columns">
+            <p>Sua prática artística nasce das experiências vividas no território e das linguagens visuais presentes nas ruas. O grafite e a pixação marcaram sua formação e seguem como referências em sua produção.</p>
+            <p>Com formação técnica pela Etec, cursa Design na Universidade Anhembi Morumbi. Iniciou sua atuação autodidata no design em 2021, movido pelo desejo de colaborar com a comunidade.</p>
+            <p>Sua pesquisa relaciona resistência urbana, direito à moradia e disputas territoriais às reivindicações históricas de demarcação de territórios indígenas e quilombolas.</p>
+            <p>Por meio da expressão visual e da espiritualidade, sua produção busca documentar narrativas periféricas, investigar relações de pertencimento e afirmar o direito ao espaço.</p>
+          </div>
+          <a class="text-link" href="#contato">Contato</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact shell section" id="contato" aria-labelledby="contact-title">
+      <div class="section-heading"><h2 id="contact-title">Contato<span>.</span></h2><span class="label">São Paulo, Brasil</span></div>
+      <div id="contact-links" class="contact-links"><p>Informações de contato em breve.</p></div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer-main">
+        <div><a class="brand" href="#inicio">JCDAVP<span>.</span></a><p>São Paulo, Brasil</p></div>
+        <nav aria-label="Menu do rodapé"><a href="#inicio">Início</a><a href="#projetos">Projetos</a><a href="#galeria">Galeria virtual</a><a href="#sobre">Sobre mim</a><a href="#contato">Contato</a><span id="footer-contacts"></span></nav>
+        <a class="text-link" href="#inicio">Voltar ao topo</a>
+      </div>
+      <p class="copyright">© 2026 JCDAVP. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <dialog id="work-dialog" aria-labelledby="work-title">
+    <div class="work-layout">
+      <button class="close" type="button" data-close aria-label="Fechar ficha">×</button>
+      <div class="work-image"><img id="work-img" alt=""></div>
+      <div class="work-copy">
+        <p id="work-category" class="label"></p>
+        <h2 id="work-title"></h2>
+        <dl id="work-details"></dl>
+        <p class="label">Texto curatorial provisório</p>
+        <p id="work-description"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="settings-layout">
+      <button class="close" type="button" data-close aria-label="Fechar instruções">×</button>
+      <h2 id="settings-title">Como explorar<span>.</span></h2>
+      <p>Use WASD ou as setas para caminhar e arraste com o mouse para olhar. No celular, use os botões de movimento e arraste a cena. Selecione um quadro para abrir sua ficha, ou centralize-o na vista e pressione Enter.</p>
+      <p>Você também pode escolher um ponto de visita no menu. Escape fecha as fichas e os ajustes.</p>
+      <div class="setting"><label for="sensitivity">Sensibilidade de olhar</label><input id="sensitivity" type="range" min="0.4" max="2" step="0.1" value="1"></div>
+      <label class="setting"><span>Reduzir movimento</span><input id="reduced-motion" type="checkbox"></label>
+      <div id="sound-settings" hidden>
+        <label class="setting"><span>Áudio ambiente</span><input id="sound-enabled" type="checkbox"></label>
+        <label class="setting"><span>Volume</span><input id="sound-volume" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+        <p id="sound-status" role="status"></p>
+      </div>
+      <button class="button primary" type="button" id="confirm-gallery">Começar visita</button>
+    </div>
+  </dialog>
+</body>
+</html>

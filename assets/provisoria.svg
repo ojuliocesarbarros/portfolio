@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="880" viewBox="0 0 1120 880">
+ <path fill="#f2c299" d="M0 0h1120v880H0z"/>
+ <path fill="#1f191b" d="M115 120h382v660H115zM615 120h388v660H615z"/>
+ <path fill="#f27141" d="m497 120 118 98v465l-118 97z"/>
+ <path fill="#f8efe7" d="m615 218 178-98v660l-178-97z"/>
+ <path fill="#1f191b" d="m557 588 58 95-118 97V644z"/>
+ <path d="M115 809h888" stroke="#1f191b" stroke-width="2"/>
+ <text x="117" y="847" fill="#1f191b" font-family="Helvetica,Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="5">IMAGEM PROVISÓRIA · SUBSTITUÍVEL</text>
+</svg>
