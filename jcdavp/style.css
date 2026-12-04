@@ -24,8 +24,6 @@ img{display:block;max-width:100%}
 .header nav a:hover,.footer nav a:hover{text-decoration:underline;text-underline-offset:.35em}
 .hero{display:grid;grid-template-columns:1.04fr 1fr;gap:3.75vw;padding-block:clamp(2.15rem,5vw,5rem) clamp(3rem,7vw,7rem)}
 .hero-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;padding-block:1rem 4.1rem}
-.hero-kicker{display:flex;align-items:center;gap:.7rem;margin-bottom:clamp(1.5rem,3vw,3.5rem)}
-.hero-kicker span{height:.51rem;width:.51rem;background:var(--clay)}
 .hero h1{font-size:clamp(3.6rem,7.65vw,8.9rem);line-height:.89;letter-spacing:-.088em;margin-left:-.055em;white-space:nowrap}
 .hero-description{margin-top:clamp(.6rem,1.7vw,1.7rem);font-size:clamp(1rem,1.55vw,1.52rem)}
 .hero-actions{display:flex;align-items:center;gap:clamp(.9rem,2.1vw,2rem);margin-top:clamp(1.5rem,3.6vw,3.4rem);flex-wrap:wrap}
@@ -86,7 +84,7 @@ img{display:block;max-width:100%}
 .move-pad button{padding:0;min-height:46px;font-size:1.2rem}
 @media (any-pointer:coarse),(max-width:620px){.move-pad{display:grid}}
 .about-grid{display:grid;grid-template-columns:.89fr 1.22fr;gap:clamp(1.5rem,5.7vw,6.4rem)}
-.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--sand)}
+.portrait img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:60% 42%;background:var(--sand)}
 .portrait figcaption{padding:.9rem 0;border-bottom:1px solid var(--line)}
 .bio{align-self:center}
 .bio h3{font-size:clamp(2.35rem,4.8vw,5.4rem);letter-spacing:-.06em;margin-bottom:1rem}
@@ -152,3 +150,18 @@ body:has(dialog[open]){overflow:hidden}
   .footer-main{grid-template-columns:1fr;gap:1.25rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+.header-brand{display:block;flex:none}
+.header-brand img{width:clamp(3.3rem,7vw,5rem);height:auto;mix-blend-mode:multiply}
+#about-contacts{display:flex;gap:.75rem 1.4rem;flex-wrap:wrap}
+.church-links{align-items:center}
+.church-links a{text-decoration:underline;text-underline-offset:.25em}
+.project-image{position:relative}
+.play-mark{position:absolute;inset:auto .7rem .7rem auto;width:2.4rem;height:2.4rem;display:grid;place-items:center;background:var(--ink);color:var(--cream);border-radius:50%}
+.work-video{width:100%;color:var(--cream)}
+.video-screen{display:grid;place-items:center;position:relative;width:100%;aspect-ratio:16/9;background:#111}
+.video-screen iframe{width:100%;height:100%;border:0}
+.video-screen img{width:100%;height:100%;position:absolute;object-fit:contain;opacity:.68}
+.video-screen button{position:relative}
+.video-note{font-size:.9rem;padding-top:.65rem}
+.video-note a{text-decoration:underline}

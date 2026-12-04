@@ -1,13 +1,18 @@
+import { artworkCover } from './catalog.js';
+
 // x mínimo, x máximo, z mínimo, z máximo, em unidades de cena.
 export const passages = [
   [-1.45, 1.45, -8.35, 5.7],
   [-1.45, 7.45, -8.35, -5.7],
   [4.65, 7.45, -15.35, -5.7],
   [-.45, 7.45, -15.35, -12.65],
-  [-.45, 2.25, -20, -12.65],
+  [-.45, 2.25, -18.2, -12.65],
+  [-3.45, 5.25, -23.35, -18.2],
 ];
 
 export const start = { x: 0, z: 4.65, yaw: -.10 };
+export const church = { x: .9, z: -19.25, yaw: 0 };
+export const inChurchSquare = ({ z }) => z < -18.65;
 export const stations = [
   { wall: [1.45, .20, -Math.PI / 2], size: [1.66, 1.66], frame: 'ornamentada', pose: { x: -.62, z: .20, yaw: -Math.PI / 2 } },
   { wall: [3.65, -8.35, 0], size: [1.04, 1.38], frame: 'preta', pose: { x: 3.65, z: -6.02, yaw: 0 } },
@@ -21,6 +26,7 @@ export const routeNodes = [
   { x: 6.03, z: -7.02 },
   { x: 6.03, z: -14.00 },
   { x: .92, z: -14.00 },
+  { x: .9, z: -17.7 },
 ];
 
 export function canStand(x, z, radius = .24) {
@@ -212,8 +218,15 @@ export async function buildArchitecture(scene, THREE, works, mobile) {
   const innerA = facade(4.65, -10.5, Math.PI / 2, 4.3, 5.8, 3.0, 'plaster', '#989a8c');
   const southC = facade(2.55, -12.65, Math.PI, 4.2, 5.3, 3.2, 'plaster', '#b6ac9c');
   const northC = facade(4.85, -15.35, 0, 5.2, 4.95, 3.05, 'plaster', '#cfba95');
-  const leftD = facade(-.45, -16.31, Math.PI / 2, 7.32, 5.9, 2.75, 'brick', '#c8b59e');
-  const rightD = facade(2.25, -17.69, -Math.PI / 2, 4.7, 4.7, 3.3, 'plaster', '#baaf9d');
+  const leftD = facade(-.45, -16.78, Math.PI / 2, 2.85, 5.9, 2.75, 'brick', '#c8b59e');
+  const rightD = facade(2.25, -16.78, -Math.PI / 2, 2.85, 4.7, 3.3, 'plaster', '#baaf9d');
+  const squareLeft = facade(-3.45, -20.8, Math.PI / 2, 5.25, 5.55, 3.1, 'plaster', '#c99d62');
+  const squareRight = facade(5.25, -20.8, -Math.PI / 2, 5.25, 6.6, 3.05, 'brick', '#9e8d7b');
+  facade(-1.95, -18.2, Math.PI, 3, 4.85, 2.85, 'plaster', '#c4a77d');
+  facade(3.75, -18.2, Math.PI, 3, 5.2, 3.15, 'brick', '#bea796');
+  gate(squareLeft, [-.5, 1.06], 1.28, 2.12, '#514840');
+  conduit(squareRight, .85, 5.7);
+  louver(squareRight, -.87, 3.65, .95, .74, '#8f877e');
 
   gate(leftA, [-.32, 1.05], 1.24, 2.1, '#4f5554', true);
   meter(leftA, 1, 1.45);
@@ -241,18 +254,66 @@ export async function buildArchitecture(scene, THREE, works, mobile) {
   conduit(leftD, -1.4, 5.9);
   gate(leftD, [.93, 1.01], .71, 2.02, '#555851');
   gate(rightD, [-.63, 1.02], 1.24, 2.04, '#6a7168', true);
-  louver(rightD, 1.33, 2.27, .70, .61, '#635c51');
+  louver(rightD, .93, 2.27, .70, .61, '#635c51');
 
-  const chapel = facade(.9, -20, 0, 2.7, 4.6, 4.6, 'plaster', '#e6a740');
-  box(chapel, [0, 2.65, .045], [1.33, 5.3, .14], surface('brick', '#a87d67', 1, 4), true);
-  gate(chapel, [0, 1.1], .77, 2.2, '#786756', true);
-  const cross = material('#66655e');
-  box(chapel, [0, 5.55, .06], [.07, .56, .1], cross);
-  box(chapel, [0, 5.6, .06], [.34, .066, .10], cross);
+  const chapel = facade(.9, -23.35, 0, 5.55, 4.55, 4.55, 'plaster', '#efaa36');
+  const brick = surface('brick', '#925743', 1.7, 5);
+  box(chapel, [0, .51, .015], [5.53, 1.02, .1], material('#8d513e'), true);
+  box(chapel, [0, 2.9, .075], [1.62, 5.8, .29], brick, true);
+  const pediment = new THREE.Shape();
+  pediment.moveTo(-.81, 5.8);
+  pediment.lineTo(0, 6.16);
+  pediment.lineTo(.81, 5.8);
+  pediment.closePath();
+  const towerTop = new THREE.Mesh(new THREE.ExtrudeGeometry(pediment, { depth: .29, bevelEnabled: false }), brick);
+  towerTop.position.z = -.07;
+  towerTop.castShadow = true;
+  chapel.add(towerTop);
+  const cross = material('#77716a', .25);
+  box(chapel, [0, 6.47, .06], [.075, .66, .09], cross);
+  box(chapel, [0, 6.57, .06], [.51, .071, .09], cross);
+  const medallion = new THREE.Mesh(new THREE.CircleGeometry(.33, 24), material('#c0a577'));
+  medallion.position.set(0, 4.15, .235);
+  chapel.add(medallion);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.35, .043, 6, 30), material('#6b4939'));
+  ring.position.copy(medallion.position);
+  chapel.add(ring);
+
+  function archedOpening(x, base, width, rise, z) {
+    const arch = new THREE.Shape();
+    const r = width / 2;
+    arch.moveTo(-r, 0);
+    arch.lineTo(r, 0);
+    arch.lineTo(r, rise);
+    arch.absarc(0, rise, r, 0, Math.PI, false);
+    arch.closePath();
+    const recess = new THREE.Mesh(new THREE.ShapeGeometry(arch), material('#50433b'));
+    recess.position.set(x, base, z);
+    chapel.add(recess);
+    const grille = material('#a89681', .18);
+    for (const fraction of [-.8, -.53, -.26, 0, .26, .53, .8]) {
+      const top = rise + Math.sqrt(1 - fraction ** 2) * r;
+      box(chapel, [x + fraction * r, base + top / 2, z + .017], [.029, top, .028], grille);
+    }
+    for (let height = .12; height < rise; height += .25) {
+      box(chapel, [x, base + height, z + .026], [width, .025, .026], grille);
+    }
+    const curve = new THREE.EllipseCurve(0, rise, r, r, 0, Math.PI);
+    const trim = new THREE.CatmullRomCurve3(curve.getPoints(16).map(p => new THREE.Vector3(x + p.x, base + p.y, z + .025)));
+    chapel.add(new THREE.Mesh(new THREE.TubeGeometry(trim, 18, .027, 5, false), grille));
+  }
+  archedOpening(0, .14, 1.19, 1.62, .23);
+  for (const side of [-1, 1]) {
+    box(chapel, [side * 1.57, 2.06, .04], [.86, 3.02, .18], brick, true);
+    archedOpening(side * 1.57, 1.26, .52, 1.48, .143);
+  }
+  box(chapel, [0, .045, .37], [1.57, .09, .74], material('#9e8371'), true);
+  facade(-2.65, -23.35, 0, 1.6, 4.6, 3.3, 'plaster', '#be8f5f');
+  facade(4.46, -23.35, 0, 1.58, 5.9, 3.65, 'brick', '#ab9180');
   const closed = facade(0, 5.7, Math.PI, 2.9, 3.85, 2.9, 'plaster', '#aba591');
   gate(closed, [0, 1.1], 1.52, 2.2, '#6e7478');
 
-  const pavement = box(root, [3, -.09, -7], [23, .18, 31], surface('ground', '#bfbaaa', 12, 15));
+  const pavement = box(root, [3, -.09, -9.5], [23, .18, 34], surface('ground', '#bfbaaa', 12, 16));
   pavement.receiveShadow = true;
   // Juntas, remendos e tampas mantêm o piso de navegação plano.
   for (const [x, z, w, length] of [[-.53, 2.15, .10, 4.6], [5.95, -9.3, .08, 3.37], [1.03, -16.7, .11, 3.1], [3.87, -7.44, .33, .66]]) {
@@ -288,7 +349,9 @@ export async function buildArchitecture(scene, THREE, works, mobile) {
     [[.4, 4.52, -8.31], [4.01, 3.79, -5.74], 3],
     [[4.7, 3.50, -10.2], [7.40, 4.10, -9.0], 4],
     [[7.4, 4.39, -13.5], [2.55, 4.07, -15.32], 3],
-    [[-.39, 3.96, -15.8], [2.2, 4.15, -18.9], 3],
+    [[-.39, 3.96, -15.8], [2.2, 4.15, -17.9], 3],
+    [[-3.4, 4.5, -19.8], [5.2, 4.9, -21.65], 4],
+    [[-3.4, 5, -22.5], [5.2, 4.15, -19.1], 3],
   ]) {
     for (let i = 0; i < count; i++) wire([a[0], a[1] + i * .077, a[2]], [b[0], b[1] + i * .044, b[2] + i * .04], .49 + i * .09, i ? .011 : .018);
   }
@@ -334,8 +397,9 @@ export async function buildArchitecture(scene, THREE, works, mobile) {
 
   const loader = new THREE.TextureLoader();
   const textures = await Promise.all(works.map(async (work) => {
+    if (!work) return null;
     try {
-      const texture = await loader.loadAsync(work.texture || work.image);
+      const texture = await loader.loadAsync(work.texture || artworkCover(work));
       texture.colorSpace = THREE.SRGBColorSpace;
       texture.anisotropy = mobile ? 1 : 4;
       return texture;
@@ -346,7 +410,9 @@ export async function buildArchitecture(scene, THREE, works, mobile) {
   }));
 
   for (const [index, station] of stations.entries()) {
-    const { wall: [x, z, rotation], size: [width, height], frame } = station;
+    const work = works[index];
+    const { wall: [x, z, rotation], size: [width, height] } = station;
+    const frame = work?.frameType || station.frame;
     const group = new THREE.Group();
     group.position.set(x, 1.68, z);
     group.rotation.y = rotation;
@@ -366,16 +432,35 @@ export async function buildArchitecture(scene, THREE, works, mobile) {
         }
       }
     }
-    const panel = new THREE.Mesh(new THREE.PlaneGeometry(width, height), new THREE.MeshBasicMaterial({
-      color: textures[index] ? '#ffffff' : '#f2c299',
-      map: textures[index], alphaTest: frame === 'ornamentada' ? .48 : 0, toneMapped: false,
+    const texture = textures[index];
+    const ratio = texture ? texture.image.width / texture.image.height : width / height;
+    const pictureWidth = Math.min(width, height * ratio);
+    const pictureHeight = Math.min(height, width / ratio);
+    if (frame !== 'ornamentada') box(group, [0, 0, .055], [width, height, .025], material('#312a25'));
+    const panel = new THREE.Mesh(new THREE.PlaneGeometry(pictureWidth, pictureHeight), new THREE.MeshBasicMaterial({
+      color: texture ? '#ffffff' : '#f2c299',
+      map: texture, alphaTest: frame === 'ornamentada' ? .48 : 0, toneMapped: false,
     }));
     panel.position.z = .125;
-    panel.userData.work = works[index];
     group.add(panel);
+    if (!work) continue;
+    panel.userData.work = work;
     targets.push(panel);
+    if (work.mediaType === 'video') {
+      const disk = new THREE.Mesh(new THREE.CircleGeometry(.145, 20), new THREE.MeshBasicMaterial({ color: '#1f191b' }));
+      disk.position.z = .139;
+      group.add(disk);
+      const shape = new THREE.Shape();
+      shape.moveTo(-.039, -.062);
+      shape.lineTo(.062, 0);
+      shape.lineTo(-.039, .062);
+      shape.closePath();
+      const icon = new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshBasicMaterial({ color: '#f8efe7' }));
+      icon.position.z = .143;
+      group.add(icon);
+    }
     const plaque = box(group, [width / 2 - .14, -height / 2 - .16, .044], [.27, .085, .046], material('#d6c1a5', .12));
-    plaque.userData.work = works[index];
+    plaque.userData.work = work;
     targets.push(plaque);
   }
 

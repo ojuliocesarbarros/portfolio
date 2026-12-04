@@ -1,0 +1,23 @@
+.admin h1{font-size:clamp(2.55rem,8vw,6rem);letter-spacing:-.063em;margin-bottom:1rem}
+.admin h2{font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:-.045em;margin-bottom:1rem}
+#notice,#editor-status{min-height:1.5em;margin-block:.6rem}
+#login{max-width:25rem;display:grid;gap:1rem}
+#login button{justify-self:start}
+.admin-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-block:.75rem}
+.admin .button:not(.primary),#delete-dialog .button:not(.primary){border:1px solid var(--line);background:transparent}
+.editor-layout{display:grid;grid-template-columns:minmax(13rem,1fr) minmax(0,2fr);gap:clamp(1rem,5vw,4rem);margin-top:2rem}
+.admin label,.admin fieldset{display:grid;gap:.4rem;min-width:0}
+.admin fieldset{border:0;padding:0;margin:0;gap:1rem}
+.admin input,.admin select,.admin textarea{width:100%;min-height:44px;border:1px solid var(--line);background:#fff8f1;color:var(--ink);padding:.55rem;font:inherit}
+.admin input[type=file]{max-width:100%}
+.admin textarea{resize:vertical}
+.admin .check{display:flex;align-items:center;gap:.55rem}
+.admin input[type=checkbox]{width:1.15rem;min-height:1.15rem;accent-color:var(--ink)}
+.fields-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+#list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+#list button{display:grid;text-align:left;gap:.25rem;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:.75rem .35rem;color:var(--ink);min-height:44px;overflow-wrap:anywhere}
+#list button:hover,#list button[aria-current=true]{background:var(--sand)}
+#media-help{font-size:.9rem}
+#delete-dialog{max-width:38rem}
+@media(max-width:700px){.editor-layout{grid-template-columns:1fr}.fields-pair{gap:.7rem}}
+@media(max-width:390px){.fields-pair{grid-template-columns:1fr}}

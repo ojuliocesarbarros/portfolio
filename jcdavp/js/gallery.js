@@ -1,11 +1,11 @@
-import { buildArchitecture, canStand, clearSegment, routeNodes, start, stations } from './architecture.js';
+import { buildArchitecture, canStand, clearSegment, routeNodes, start, stations, church, inChurchSquare } from './architecture.js';
 
 const keyDirections = {
   KeyW: 'forward', ArrowUp: 'forward', KeyS: 'back', ArrowDown: 'back',
   KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right',
 };
 
-function routeBetween(from, to) {
+export function routeBetween(from, to) {
   const points = [from, ...routeNodes, to];
   const distances = points.map(() => Infinity);
   const previous = [];
@@ -41,7 +41,7 @@ function waitForScene(scene) {
   });
 }
 
-export async function openGallery(host, pad, works, display, options) {
+export async function openGallery(host, pad, works, display, options, onChurchArea) {
   const { THREE } = window.AFRAME;
   const mobile = matchMedia('(any-pointer: coarse), (max-width: 620px)').matches;
   const scene = document.createElement('a-scene');
@@ -77,11 +77,17 @@ export async function openGallery(host, pad, works, display, options) {
   let suspended = false;
   let frame;
   let lastTime = performance.now();
+  let churchArea = false;
 
   function placeCamera() {
     camera.object3D.position.set(pose.x, 1.62, pose.z);
     camera.object3D.rotation.set(pitch, pose.yaw, 0, 'YXZ');
     camera.object3D.updateMatrixWorld(true);
+    const arrived = inChurchSquare(pose);
+    if (arrived !== churchArea) {
+      churchArea = arrived;
+      onChurchArea(arrived);
+    }
   }
 
   function selectAt(x, y) {
@@ -239,7 +245,7 @@ export async function openGallery(host, pad, works, display, options) {
   return {
     scene,
     go(value) {
-      const destination = value === 'start' ? start : stations[Number(value)]?.pose;
+      const destination = value === 'start' ? start : value === 'church' ? church : stations[Number(value)]?.pose;
       if (!destination) return;
       if (settings.reduced) {
         pose = { ...destination };

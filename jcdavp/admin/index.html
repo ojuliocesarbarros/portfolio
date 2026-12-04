@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gerenciar obras — JCDAVP</title>
+  <link rel="icon" href="../assets/logo-jcdavp.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+  <header class="header shell">
+    <a class="header-brand" href="../"><img src="../assets/logo-jcdavp.png" width="1000" height="1000" alt="JCDAVP — Júlio César de Barros"></a>
+    <a href="../" class="text-link">Ver portfólio</a>
+  </header>
+  <main class="shell section admin">
+    <h1>Gerenciar obras<span>.</span></h1>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <form id="login" hidden>
+      <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
+      <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="button primary">Entrar</button>
+    </form>
+    <div id="workspace" hidden>
+      <div class="admin-actions"><button type="button" class="button primary" id="new">Nova obra</button><button type="button" class="button" id="logout">Sair</button></div>
+      <div class="editor-layout">
+        <section aria-labelledby="list-title">
+          <h2 id="list-title">Catálogo</h2>
+          <ul id="list"></ul>
+        </section>
+        <section aria-labelledby="editor-title">
+          <h2 id="editor-title">Nova obra</h2>
+          <form id="editor">
+            <fieldset id="fields">
+              <label>Título <input name="title" maxlength="160" required></label>
+              <div class="fields-pair">
+                <label>Artista <input name="artist" maxlength="160"></label>
+                <label>Ano <input name="year" maxlength="24" placeholder="Ex. 2026"></label>
+                <label>Técnica <input name="technique" maxlength="160"></label>
+                <label>Dimensões <input name="dimensions" maxlength="120"></label>
+              </div>
+              <label>Categoria <input name="category" maxlength="120"></label>
+              <label>Texto curatorial <textarea name="description" rows="5" maxlength="4000"></textarea></label>
+              <label>Descrição alternativa da imagem <input name="alt" maxlength="300"></label>
+              <div class="fields-pair">
+                <label>Tipo de obra
+                  <select name="media_type"><option value="image">Imagem</option><option value="video">Vídeo do YouTube</option></select>
+                </label>
+                <label>Ordem em Projetos <input name="display_order" type="number" min="0" max="99999" step="1" required></label>
+                <label>Posição na galeria
+                  <select name="gallery_slot">
+                    <option value="">Somente em Projetos</option>
+                    <option value="1">1 · Entrada</option><option value="2">2 · Primeira curva</option>
+                    <option value="3">3 · Corredor</option><option value="4">4 · Última curva</option>
+                  </select>
+                </label>
+                <label>Moldura
+                  <select name="frame_type">
+                    <option value="">Padrão do local</option><option value="ornamentada">Ornamentada</option>
+                    <option value="preta">Preta</option><option value="dourada">Dourada</option>
+                    <option value="minimalista">Minimalista</option>
+                  </select>
+                </label>
+              </div>
+              <label id="youtube-field" hidden>Link do YouTube <input name="youtube" type="url" placeholder="https://youtu.be/…"></label>
+              <label><span id="upload-label">Imagem da obra</span> <input name="media" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="media-help"></label>
+              <p id="media-help">JPG, PNG ou WebP de até 12 MB. Mínimo de 64 px por lado.</p>
+              <label class="check" id="remove-cover" hidden><input name="clear_cover" type="checkbox"> Usar a miniatura do YouTube</label>
+              <label class="check"><input name="published" type="checkbox"> Publicada no portfólio</label>
+              <div class="admin-actions">
+                <button type="button" class="button" id="preview">Visualizar prévia</button>
+                <button class="button primary" id="save">Salvar</button>
+                <button type="button" class="button delete" id="delete" hidden>Excluir obra</button>
+              </div>
+              <p id="editor-status" role="status" aria-live="polite"></p>
+            </fieldset>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+  <dialog id="preview-dialog" aria-labelledby="preview-title">
+    <div class="work-layout">
+      <button id="close-preview" class="close" type="button" aria-label="Fechar prévia">×</button>
+      <div id="preview-media" class="work-image"></div>
+      <div class="work-copy"><h2 id="preview-title"></h2><p id="preview-details"></p><p id="preview-description"></p></div>
+    </div>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <form method="dialog" class="settings-layout">
+      <h2 id="delete-title">Excluir obra?</h2>
+      <p>Ela será retirada de Projetos e da galeria.</p>
+      <div class="admin-actions">
+        <button class="button" value="cancel" autofocus>Cancelar</button>
+        <button class="button primary" value="delete">Excluir</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

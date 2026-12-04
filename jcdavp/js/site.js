@@ -1,4 +1,6 @@
-import { works, contact, ambientAudio } from './data.js';
+import { contact, ambientAudio } from './data.js';
+import { loadCatalog, showCover } from './catalog.js';
+import { renderVideo } from './video.js';
 
 const $ = (id) => document.getElementById(id);
 const workDialog = $('work-dialog');
@@ -10,16 +12,29 @@ const status = $('gallery-status');
 const confirm = $('confirm-gallery');
 let gallery;
 let opening = false;
+let disposePlayer;
+let galleryWorks;
+const churchLinks = $('church-links');
 
 function displayWork(work) {
   if (workDialog.open) return;
   $('work-title').textContent = work.title;
   $('work-category').textContent = work.category;
-  $('work-description').textContent = work.description;
-  $('work-img').src = work.image;
-  $('work-img').alt = work.alt;
+  $('work-description').textContent = work.description || '';
+  $('work-description-label').hidden = !work.description;
+  $('work-description-label').textContent = work.provisional ? 'Texto curatorial provisório' : 'Texto curatorial';
+  const video = work.mediaType === 'video';
+  $('work-enlarge').hidden = video;
+  $('work-video').hidden = !video;
+  if (video) {
+    disposePlayer = renderVideo($('work-video'), work);
+  } else {
+    $('work-img').alt = work.alt || work.title;
+    $('work-enlarge').href = work.image || 'assets/provisoria.svg';
+    $('work-img').src = $('work-enlarge').href;
+  }
   $('work-details').replaceChildren();
-  for (const [label, key] of [['Técnica', 'technique'], ['Ano', 'year']]) {
+  for (const [label, key] of [['Artista', 'artist'], ['Técnica', 'technique'], ['Ano', 'year'], ['Dimensões', 'dimensions']]) {
     if (!work[key]) continue;
     const row = document.createElement('div');
     const term = document.createElement('dt');
@@ -33,7 +48,7 @@ function displayWork(work) {
   workDialog.showModal();
 }
 
-for (const [index, work] of works.entries()) {
+function projectCard(work) {
   const card = document.createElement('button');
   const image = document.createElement('span');
   const img = document.createElement('img');
@@ -45,24 +60,47 @@ for (const [index, work] of works.entries()) {
   card.dataset.work = work.id;
   card.setAttribute('aria-haspopup', 'dialog');
   image.className = 'project-image';
-  img.src = work.thumbnail || work.image;
-  img.alt = work.alt;
+  showCover(img, work);
+  img.alt = work.alt || '';
   img.loading = 'lazy';
   image.append(img);
+  if (work.mediaType === 'video') {
+    const mark = document.createElement('span');
+    mark.className = 'play-mark';
+    mark.setAttribute('aria-hidden', 'true');
+    mark.textContent = '▶';
+    image.append(mark);
+  }
   caption.className = 'project-caption';
   title.textContent = work.title;
   category.textContent = [work.category, work.year].filter(Boolean).join(' · ');
   caption.append(title, category);
   card.append(image, caption);
   card.addEventListener('click', () => displayWork(work));
-  $('project-grid').append(card);
-  stop.add(new Option(work.title, String(index)));
+  return card;
 }
 
+const catalogReady = loadCatalog().then(works => {
+  const grid = $('project-grid');
+  if (works?.length) {
+    const first = works[0];
+    $('featured-title').textContent = first.title;
+    $('featured-image').alt = first.alt || first.title;
+    showCover($('featured-image'), first);
+    $('featured-work').hidden = false;
+    grid.append(...works.map(projectCard));
+  }
+  else grid.textContent = works ? 'Nenhuma obra publicada.' : 'O catálogo está temporariamente indisponível. Atualize a página para tentar novamente.';
+  galleryWorks = Array.from({ length: 4 }, (_, index) => works?.find(work => work.gallerySlot === index + 1));
+  for (const [index, work] of galleryWorks.entries()) {
+    if (work) stop.add(new Option(work.title, String(index)));
+  }
+  stop.add(new Option('Igreja da Vila Prudente', 'church'));
+});
+
 const contactList = [
-  ...(contact.email ? [{ label: 'E-mail', url: 'mailto:' + contact.email }] : []),
-  ...(contact.instagram ? [{ label: 'Instagram', url: contact.instagram }] : []),
-  ...contact.other,
+  { label: contact.email, url: 'mailto:' + contact.email },
+  { label: contact.instagramHandle, url: contact.instagram },
 ];
 if (contactList.length) {
   $('contact-links').replaceChildren();
@@ -74,23 +112,22 @@ if (contactList.length) {
     link.textContent = label;
     $('contact-links').append(link);
     $('footer-contacts').append(link.cloneNode(true));
+    $('about-contacts').append(link.cloneNode(true));
   }
 }
 
 document.querySelectorAll('[data-close]').forEach((button) => {
   button.addEventListener('click', () => {
     button.closest('dialog').close();
-    gallery?.setSuspended(false);
   });
 });
 workDialog.addEventListener('close', () => {
+  disposePlayer?.();
+  disposePlayer = undefined;
   gallery?.setSuspended(false);
   if (gallery && document.activeElement === document.body) host.focus({ preventScroll: true });
 });
 settings.addEventListener('close', () => gallery?.setSuspended(false));
-for (const dialog of [workDialog, settings]) {
-  dialog.addEventListener('cancel', () => gallery?.setSuspended(false));
-}
 entry.addEventListener('click', () => settings.showModal());
 $('gallery-settings').addEventListener('click', () => {
   gallery?.setSuspended(true);
@@ -132,10 +169,12 @@ confirm.addEventListener('click', async () => {
     const test = gl.getContext('webgl2');
     if (!test) throw new Error('WebGL 2 está indisponível neste navegador.');
     test.getExtension('WEBGL_lose_context')?.loseContext();
-    await loadAFrame();
+    await Promise.all([loadAFrame(), catalogReady]);
     const { openGallery } = await import('./gallery.js');
     host.hidden = false;
-    gallery = await openGallery(host, $('move-pad'), works, displayWork, galleryOptions());
+    gallery = await openGallery(host, $('move-pad'), galleryWorks, displayWork, galleryOptions(), atChurch => {
+      churchLinks.hidden = !atChurch;
+    });
     $('gallery-cover').hidden = true;
     $('gallery-tools').hidden = false;
     $('move-pad').hidden = false;
@@ -151,6 +190,7 @@ confirm.addEventListener('click', async () => {
       host.hidden = true;
       $('gallery-cover').hidden = false;
       $('gallery-tools').hidden = true;
+      churchLinks.hidden = true;
       $('move-pad').hidden = true;
       confirm.textContent = 'Começar visita';
       status.textContent = 'A conexão gráfica foi interrompida. Tente entrar novamente.';
@@ -159,7 +199,7 @@ confirm.addEventListener('click', async () => {
     console.warn(error);
     host.replaceChildren();
     host.hidden = true;
-    status.textContent = 'A visita 3D está indisponível neste navegador. Você pode abrir as quatro obras em Projetos.';
+    status.textContent = 'A visita 3D está indisponível neste navegador. Você pode abrir as obras em Projetos.';
   } finally {
     entry.disabled = false;
     opening = false;
@@ -170,11 +210,13 @@ stop.addEventListener('change', () => {
   gallery?.go(stop.value);
   host.focus({ preventScroll: true });
 });
-$('reset-gallery').addEventListener('click', () => {
+function returnToStart() {
   stop.value = 'start';
   gallery?.go('start');
   host.focus({ preventScroll: true });
-});
+}
+$('reset-gallery').addEventListener('click', returnToStart);
+$('church-return').addEventListener('click', returnToStart);
 
 if (ambientAudio) {
   const audio = new Audio(ambientAudio);

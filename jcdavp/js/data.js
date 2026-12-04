@@ -27,19 +27,25 @@ export const works = [
   },
   {
     id: 'provisoria',
-    title: 'Passagem',
-    image: 'assets/provisoria.svg',
-    category: 'Imagem provisória · substituível',
-    alt: 'Composição geométrica em preto, creme e terracota com a inscrição Imagem provisória, substituível',
-    description: 'Estudo gráfico de um vão entre fachadas, criado para reservar esta posição na galeria até a seleção da quarta obra.',
+    title: 'Funk psicodélico. JCDAVP',
+    mediaType: 'video',
+    youtubeVideoId: 'L3WFaYNu1Bo',
+    category: 'Vídeo',
   },
-];
+].map((work, index) => ({
+  artist: 'Júlio César de Barros',
+  mediaType: 'image',
+  published: true,
+  displayOrder: index + 1,
+  gallerySlot: index + 1,
+  provisional: Boolean(work.description),
+  ...work,
+}));
 
-// Acrescente apenas contatos aprovados para publicação.
 export const contact = {
-  email: '',
-  instagram: '',
-  other: [], // { label: 'Nome da rede', url: 'https://…' }
+  email: 'contatojcdavp@gmail.com',
+  instagram: 'https://www.instagram.com/ojcdavp/',
+  instagramHandle: '@ojcdavp',
 };
 
 // Caminho para um arquivo de áudio autorizado e incluído em assets/.

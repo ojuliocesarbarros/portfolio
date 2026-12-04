@@ -6,7 +6,7 @@
   <meta name="description" content="Portfólio de Júlio César de Barros, artista visual e designer da Vila Prudente, São Paulo.">
   <meta name="theme-color" content="#F8EFE7">
   <title>JCDAVP — Júlio César de Barros</title>
-  <link rel="icon" href="assets/marca.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/logo-jcdavp.png" type="image/png">
   <link rel="preload" href="vendor/josefin.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="js/site.js"></script>
@@ -14,7 +14,7 @@
 <body id="inicio">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="header shell">
-    <a class="brand" href="#inicio" aria-label="JCDAVP, início">JCDAVP<span>.</span></a>
+    <a class="header-brand" href="#inicio"><img src="assets/logo-jcdavp.png" width="1000" height="1000" alt="JCDAVP — Júlio César de Barros"></a>
     <nav aria-label="Menu principal">
       <a href="#projetos">Projetos</a><a href="#galeria">Galeria virtual</a><a href="#sobre">Sobre mim</a><a href="#contato">Contato</a>
     </nav>
@@ -22,7 +22,6 @@
   <main id="conteudo">
     <section class="hero shell" aria-labelledby="artist-name">
       <div class="hero-copy">
-        <p class="label hero-kicker"><span></span> Portfólio artístico</p>
         <h1 id="artist-name">Júlio César<br>de Barros<span>.</span></h1>
         <p class="hero-description">Artista visual e designer independente.</p>
         <div class="hero-actions">
@@ -31,9 +30,9 @@
         </div>
         <div class="hero-place"><span>Vila Prudente</span><span>São Paulo, Brasil</span></div>
       </div>
-      <figure class="hero-figure">
-        <div class="hero-art"><img src="assets/beco.png" alt="Ilustração de uma viela com uma figura sentada, em moldura dourada ornamentada" width="1254" height="1254" fetchpriority="high"></div>
-        <figcaption><span>Beco urbano em moldura dourada</span><span>Obra em destaque</span></figcaption>
+      <figure class="hero-figure" id="featured-work" hidden>
+        <div class="hero-art"><img id="featured-image" alt="" width="1254" height="1254" fetchpriority="high"></div>
+        <figcaption><span id="featured-title"></span><span>Obra em destaque</span></figcaption>
       </figure>
     </section>
 
@@ -47,7 +46,7 @@
       <div class="shell section">
         <div class="section-heading"><h2 id="gallery-title">Galeria virtual<span>.</span></h2><span class="label">Vila Prudente, São Paulo</span></div>
         <div class="gallery-intro">
-          <p>Quatro obras expostas ao longo de um percurso tridimensional pelas vielas da Vila Prudente.</p>
+          <p>Percorra as vielas da Vila Prudente, passando pelas obras até chegar à igreja.</p>
           <p>Uma interpretação da arquitetura do território construída a partir de fotografias e registros em vídeo.</p>
         </div>
         <div class="gallery-stage" id="gallery-stage">
@@ -70,6 +69,7 @@
           <button type="button" id="reset-gallery">Voltar ao início</button>
           <button type="button" id="gallery-settings">Instruções e ajustes</button>
         </div>
+        <div id="church-links" class="gallery-tools church-links" hidden><strong>Igreja da Vila Prudente</strong><button type="button" id="church-return">Retornar ao início</button><a href="#projetos">Ver projetos</a><a href="#sobre">Sobre mim</a></div>
         <p class="gallery-caption">Reconstrução interpretativa da Favela da Vila Prudente.</p>
       </div>
     </section>
@@ -77,7 +77,7 @@
     <section class="about shell section" id="sobre" aria-labelledby="about-title">
       <div class="section-heading"><h2 id="about-title">Sobre mim<span>.</span></h2><span class="label">JCDAVP</span></div>
       <div class="about-grid">
-        <figure class="portrait"><img src="assets/artista.jpg" alt="Retrato de Júlio César de Barros" loading="lazy"><figcaption class="label">Júlio César de Barros</figcaption></figure>
+        <figure class="portrait"><img src="assets/artista-horizontal.jpg" alt="Retrato de Júlio César de Barros" loading="lazy"><figcaption class="label">Júlio César de Barros</figcaption></figure>
         <article class="bio">
           <h3>Júlio César<br>de Barros<span>.</span></h3>
           <p class="bio-lead">Artista visual, designer e capoeirista nascido na Favela da Vila Prudente, em São Paulo.</p>
@@ -87,7 +87,7 @@
             <p>Sua pesquisa relaciona resistência urbana, direito à moradia e disputas territoriais às reivindicações históricas de demarcação de territórios indígenas e quilombolas.</p>
             <p>Por meio da expressão visual e da espiritualidade, sua produção busca documentar narrativas periféricas, investigar relações de pertencimento e afirmar o direito ao espaço.</p>
           </div>
-          <a class="text-link" href="#contato">Contato</a>
+          <div id="about-contacts" class="contact-links"></div>
         </article>
       </div>
     </section>
@@ -111,12 +111,12 @@
   <dialog id="work-dialog" aria-labelledby="work-title">
     <div class="work-layout">
       <button class="close" type="button" data-close aria-label="Fechar ficha">×</button>
-      <div class="work-image"><img id="work-img" alt=""></div>
+      <div class="work-image"><a id="work-enlarge" target="_blank" rel="noopener" aria-label="Abrir imagem ampliada"><img id="work-img" alt=""></a><div id="work-video" class="work-video" hidden></div></div>
       <div class="work-copy">
         <p id="work-category" class="label"></p>
         <h2 id="work-title"></h2>
         <dl id="work-details"></dl>
-        <p class="label">Texto curatorial provisório</p>
+        <p id="work-description-label" class="label">Texto curatorial</p>
         <p id="work-description"></p>
       </div>
     </div>
