@@ -174,11 +174,12 @@ body:has(dialog[open]){overflow:hidden}
   border:var(--frame-gold);
   box-shadow:0 0 0 1px #d1ae67,0 0 0 3px #583917,0 .5rem 1rem #0007;
 }
+.hero-figure[data-frame=dourada] .hero-art{position:relative}
 .hero-figure[data-frame=dourada] .hero-art img{
-  width:auto;height:86%;max-width:88%;object-fit:contain;
+  position:absolute;inset:0;margin:auto;width:auto;height:86%;max-width:88%;object-fit:contain;transform:none;
 }
 .project-card[data-frame=dourada] .project-image img{
-  position:static;width:auto;height:80%;max-width:86%;object-fit:contain;
+  position:absolute;inset:0;margin:auto;width:auto;height:80%;max-width:86%;object-fit:contain;
 }
 .project-card[data-frame=dourada] .project-image{background:var(--ink)}
 .project-card[data-frame=dourada][data-media=video] .project-image img{
