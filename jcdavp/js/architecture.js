@@ -53,6 +53,41 @@ function randomSource(seed) {
   };
 }
 
+async function makeSprayTexture(THREE) {
+  const stencil = new Image();
+  stencil.src = new URL('../assets/ilustracao-spray.png', import.meta.url).href;
+  await stencil.decode();
+  const canvas = document.createElement('canvas');
+  const margin = 6;
+  canvas.width = stencil.naturalWidth + margin * 2;
+  canvas.height = stencil.naturalHeight + margin * 2;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(stencil, margin, margin);
+  const mask = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const paint = ctx.createImageData(canvas.width, canvas.height);
+  const grain = randomSource(933);
+  const offsets = [-3, 3, -3 * canvas.width, 3 * canvas.width,
+    -2 * canvas.width - 2, -2 * canvas.width + 2, 2 * canvas.width - 2, 2 * canvas.width + 2];
+  for (let y = 3; y < canvas.height - 3; y++) {
+    for (let x = 3; x < canvas.width - 3; x++) {
+      const pixel = y * canvas.width + x;
+      const index = pixel * 4;
+      const edge = offsets.reduce((sum, offset) => sum + mask.data[(pixel + offset) * 4 + 3], 0) / offsets.length;
+      const density = grain();
+      const coverage = density < .08 ? .48 : .73 + density * .27;
+      const overspray = edge * (density > .87 ? .33 : .055);
+      paint.data[index] = 23;
+      paint.data[index + 1] = 20;
+      paint.data[index + 2] = 18;
+      paint.data[index + 3] = mask.data[index + 3] * coverage + overspray;
+    }
+  }
+  ctx.putImageData(paint, 0, 0);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
 function surfaceImage(kind, size) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = size;
@@ -114,6 +149,7 @@ export async function buildArchitecture(scene, THREE, works, mobile) {
   const root = new THREE.Group();
   world.add(root);
   const targets = [];
+  const sprayTexture = makeSprayTexture(THREE).catch(() => null);
   const cached = new Map();
   const size = mobile ? 128 : 256;
   const maps = new Map();
@@ -408,6 +444,28 @@ export async function buildArchitecture(scene, THREE, works, mobile) {
       return null;
     }
   }));
+
+  const spray = await sprayTexture;
+  if (spray) {
+    const placements = [
+      [leftB, .54, 1.17, .011, .91, .045, .88],
+      [southB, -1.32, 1.25, .011, .86, -.09, .81],
+      [outerC, -.89, 1.32, .011, .94, .032, .87],
+      [rightD, .58, 1.16, .011, .71, -.055, .78],
+      [chapel, -2.39, 1.53, .012, .91, -.034, .86],
+    ];
+    const ratio = spray.image.width / spray.image.height;
+    for (const [wall, x, y, z, height, angle, opacity] of placements) {
+      const ink = new THREE.MeshStandardMaterial({
+        map: spray, transparent: true, opacity, alphaTest: .015, depthWrite: false, roughness: 1,
+      });
+      const imprint = new THREE.Mesh(new THREE.PlaneGeometry(height * ratio, height), ink);
+      imprint.position.set(x, y, z);
+      imprint.rotation.z = angle;
+      imprint.receiveShadow = true;
+      wall.add(imprint);
+    }
+  }
 
   for (const [index, station] of stations.entries()) {
     const work = works[index];
