@@ -1,4 +1,4 @@
-import { buildArchitecture, canStand, clearSegment, routeNodes, start, stations, church, inChurchSquare } from './architecture.js';
+import { buildArchitecture, canStand, clearSegment, routeNodes, start, stations, church, inChurchSquare } from './architecture.js?v=20261204-obras';
 
 const keyDirections = {
   KeyW: 'forward', ArrowUp: 'forward', KeyS: 'back', ArrowDown: 'back',

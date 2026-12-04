@@ -1,4 +1,4 @@
-import { showCover, youtubeEmbed } from './catalog.js';
+import { showCover, youtubeEmbed } from './catalog.js?v=20261204-obras';
 
 let youtubeApi;
 function loadPlayerApi() {

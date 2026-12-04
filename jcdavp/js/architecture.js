@@ -1,4 +1,4 @@
-import { artworkCover } from './catalog.js';
+import { artworkCover } from './catalog.js?v=20261204-obras';
 
 // x mínimo, x máximo, z mínimo, z máximo, em unidades de cena.
 export const passages = [
