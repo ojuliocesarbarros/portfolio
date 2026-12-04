@@ -203,11 +203,12 @@ export async function openGallery(host, pad, works, display, options, onChurchAr
   function advanceJourney(dt) {
     const target = journey.path[0];
     if (!target) {
+      const destinationPitch = journey.destination.pitch || 0;
       pose.yaw = angleToward(pose.yaw, journey.destination.yaw, Math.min(1, dt * 8));
-      pitch *= Math.max(0, 1 - dt * 8);
-      if (Math.abs(Math.sin((pose.yaw - journey.destination.yaw) / 2)) < .009 && Math.abs(pitch) < .02) {
+      pitch += (destinationPitch - pitch) * Math.min(1, dt * 8);
+      if (Math.abs(Math.sin((pose.yaw - journey.destination.yaw) / 2)) < .009 && Math.abs(pitch - destinationPitch) < .02) {
         pose = { ...journey.destination };
-        pitch = 0;
+        pitch = destinationPitch;
         journey = null;
       }
       return;
@@ -249,7 +250,7 @@ export async function openGallery(host, pad, works, display, options, onChurchAr
       if (!destination) return;
       if (settings.reduced) {
         pose = { ...destination };
-        pitch = 0;
+        pitch = destination.pitch || 0;
         journey = null;
         placeCamera();
       } else {
@@ -261,7 +262,7 @@ export async function openGallery(host, pad, works, display, options, onChurchAr
       settings = next;
       if (settings.reduced && journey) {
         pose = { ...journey.destination };
-        pitch = 0;
+        pitch = journey.destination.pitch || 0;
         journey = null;
         placeCamera();
       }

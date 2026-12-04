@@ -7,11 +7,11 @@ export const passages = [
   [4.65, 7.45, -15.35, -5.7],
   [-.45, 7.45, -15.35, -12.65],
   [-.45, 2.25, -18.2, -12.65],
-  [-3.45, 5.25, -23.35, -18.2],
+  [-3.45, 5.25, -24.85, -18.2],
 ];
 
 export const start = { x: 0, z: 4.65, yaw: -.10 };
-export const church = { x: .9, z: -19.25, yaw: 0 };
+export const church = { x: .9, z: -19.25, yaw: 0, pitch: .23 };
 export const inChurchSquare = ({ z }) => z < -18.65;
 export const stations = [
   { wall: [1.45, .20, -Math.PI / 2], size: [1.66, 1.66], frame: 'ornamentada', pose: { x: -.62, z: .20, yaw: -Math.PI / 2 } },
@@ -220,8 +220,8 @@ export async function buildArchitecture(scene, THREE, works, mobile) {
   const northC = facade(4.85, -15.35, 0, 5.2, 4.95, 3.05, 'plaster', '#cfba95');
   const leftD = facade(-.45, -16.78, Math.PI / 2, 2.85, 5.9, 2.75, 'brick', '#c8b59e');
   const rightD = facade(2.25, -16.78, -Math.PI / 2, 2.85, 4.7, 3.3, 'plaster', '#baaf9d');
-  const squareLeft = facade(-3.45, -20.8, Math.PI / 2, 5.25, 5.55, 3.1, 'plaster', '#c99d62');
-  const squareRight = facade(5.25, -20.8, -Math.PI / 2, 5.25, 6.6, 3.05, 'brick', '#9e8d7b');
+  const squareLeft = facade(-3.45, -21.53, Math.PI / 2, 6.65, 5.55, 3.1, 'plaster', '#c99d62');
+  const squareRight = facade(5.25, -21.53, -Math.PI / 2, 6.65, 6.6, 3.05, 'brick', '#9e8d7b');
   facade(-1.95, -18.2, Math.PI, 3, 4.85, 2.85, 'plaster', '#c4a77d');
   facade(3.75, -18.2, Math.PI, 3, 5.2, 3.15, 'brick', '#bea796');
   gate(squareLeft, [-.5, 1.06], 1.28, 2.12, '#514840');
@@ -256,7 +256,7 @@ export async function buildArchitecture(scene, THREE, works, mobile) {
   gate(rightD, [-.63, 1.02], 1.24, 2.04, '#6a7168', true);
   louver(rightD, .93, 2.27, .70, .61, '#635c51');
 
-  const chapel = facade(.9, -23.35, 0, 5.55, 4.55, 4.55, 'plaster', '#efaa36');
+  const chapel = facade(.9, -24.85, 0, 5.55, 4.55, 4.55, 'plaster', '#efaa36');
   const brick = surface('brick', '#925743', 1.7, 5);
   box(chapel, [0, .51, .015], [5.53, 1.02, .1], material('#8d513e'), true);
   box(chapel, [0, 2.9, .075], [1.62, 5.8, .29], brick, true);
@@ -308,8 +308,8 @@ export async function buildArchitecture(scene, THREE, works, mobile) {
     archedOpening(side * 1.57, 1.26, .52, 1.48, .143);
   }
   box(chapel, [0, .045, .37], [1.57, .09, .74], material('#9e8371'), true);
-  facade(-2.65, -23.35, 0, 1.6, 4.6, 3.3, 'plaster', '#be8f5f');
-  facade(4.46, -23.35, 0, 1.58, 5.9, 3.65, 'brick', '#ab9180');
+  facade(-2.65, -24.85, 0, 1.6, 4.6, 3.3, 'plaster', '#be8f5f');
+  facade(4.46, -24.85, 0, 1.58, 5.9, 3.65, 'brick', '#ab9180');
   const closed = facade(0, 5.7, Math.PI, 2.9, 3.85, 2.9, 'plaster', '#aba591');
   gate(closed, [0, 1.1], 1.52, 2.2, '#6e7478');
 
