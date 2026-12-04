@@ -1,5 +1,5 @@
 import { backendConfig } from './backend-config.js';
-import { works as localWorks } from './data.js?v=20261204-obras';
+import { works as localWorks } from './data.js?v=20261204-couche';
 
 const root = backendConfig.url.replace(/\/$/, '');
 const key = backendConfig.publishableKey;

@@ -1,6 +1,6 @@
-import { contact, ambientAudio } from './data.js?v=20261204-obras';
-import { loadCatalog, showCover } from './catalog.js?v=20261204-obras';
-import { renderVideo } from './video.js?v=20261204-obras';
+import { contact, ambientAudio } from './data.js?v=20261204-couche';
+import { loadCatalog, showCover } from './catalog.js?v=20261204-couche';
+import { renderVideo } from './video.js?v=20261204-couche';
 
 const $ = (id) => document.getElementById(id);
 const workDialog = $('work-dialog');
@@ -174,7 +174,7 @@ confirm.addEventListener('click', async () => {
     if (!test) throw new Error('WebGL 2 está indisponível neste navegador.');
     test.getExtension('WEBGL_lose_context')?.loseContext();
     await Promise.all([loadAFrame(), catalogReady]);
-    const { openGallery } = await import('./gallery.js?v=20261204-obras');
+    const { openGallery } = await import('./gallery.js?v=20261204-couche');
     host.hidden = false;
     gallery = await openGallery(host, $('move-pad'), galleryWorks, displayWork, galleryOptions(), atChurch => {
       churchLinks.hidden = !atChurch;
