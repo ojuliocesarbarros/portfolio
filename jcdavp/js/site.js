@@ -24,6 +24,7 @@ function displayWork(work) {
   $('work-description-label').hidden = !work.description;
   $('work-description-label').textContent = work.provisional ? 'Texto curatorial provisório' : 'Texto curatorial';
   const video = work.mediaType === 'video';
+  workDialog.dataset.frame = work.frameType || '';
   $('work-enlarge').hidden = video;
   $('work-video').hidden = !video;
   if (video) {
@@ -58,6 +59,8 @@ function projectCard(work) {
   card.type = 'button';
   card.className = 'project-card';
   card.dataset.work = work.id;
+  card.dataset.frame = work.frameType || '';
+  card.dataset.media = work.mediaType;
   card.setAttribute('aria-haspopup', 'dialog');
   image.className = 'project-image';
   showCover(img, work);
@@ -84,6 +87,7 @@ const catalogReady = loadCatalog().then(works => {
   const grid = $('project-grid');
   if (works?.length) {
     const first = works[0];
+    $('featured-work').dataset.frame = first.frameType || '';
     $('featured-title').textContent = first.title;
     $('featured-image').alt = first.alt || first.title;
     showCover($('featured-image'), first);

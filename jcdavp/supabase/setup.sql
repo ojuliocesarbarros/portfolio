@@ -124,13 +124,13 @@ create table if not exists jcdavp_private.seed_runs (name text primary key);
 revoke all on jcdavp_private.seed_runs from public, anon, authenticated;
 
 -- Carga inicial. Reexecutar não repõe nem altera obras existentes.
-insert into public.jcdavp_works (id, title, artist, category, alt, description, media_type, image_url, thumbnail_url, youtube_video_id, display_order, gallery_slot, published, provisional)
+insert into public.jcdavp_works (id, title, artist, category, technique, dimensions, alt, description, media_type, image_url, thumbnail_url, youtube_video_id, frame_type, display_order, gallery_slot, published, provisional)
 select * from (values
-  ('beco', 'Beco urbano em moldura dourada', 'Júlio César de Barros', 'Imagem artística', 'Viela de fachadas coloridas e figura sentada em moldura dourada ornamentada', 'Olhando de dentro da viela, o quadro reúne o emaranhado de fios, os vãos entre as casas e a pausa de uma figura sentada. A moldura dourada dá escala de retrato a uma cena cotidiana.', 'image', 'assets/beco-original.png', 'assets/beco.png', null, 1, 1, true, true),
-  ('retrato', 'Retrato em carvão com pingente estelar', 'Júlio César de Barros', 'Retrato', 'Figura de cartola sorri com um charuto, uma garrafa, uma bengala e um pingente estrelado', 'Sobre o fundo escuro, o riso e o gesto dos braços dão movimento ao retrato. A luz se concentra na fumaça, no pingente e nas mãos.', 'image', 'assets/retrato.png', null, null, 2, 2, true, true),
-  ('couro', 'Couro e sombra', 'Júlio César de Barros', 'Fotografia · título provisório', 'Peça de couro com medalhas e crucifixo pendurada diante de uma parede pintada', 'A luz recorta as costuras do couro e prolonga a forma do objeto na parede. Medalhas, sombra e pintura dividem o mesmo plano.', 'image', 'assets/couro.jpg', null, null, 3, 3, true, true),
-  ('provisoria', 'Funk psicodélico. JCDAVP', 'Júlio César de Barros', 'Vídeo', null, null, 'video', null, null, 'L3WFaYNu1Bo', 4, 4, true, false)
-) as initial(id, title, artist, category, alt, description, media_type, image_url, thumbnail_url, youtube_video_id, display_order, gallery_slot, published, provisional)
+  ('guia-de-frente', 'Guia de frente', 'Júlio César de Barros', 'Nanquim', 'Nanquim sobre papel sulfite', '21 × 29,7 cm (A4)', 'Desenho em nanquim de uma figura com adereços de penas, segurando um maracá e cercada por pássaros.', null, 'image', 'assets/guia-de-frente.jpg', 'assets/guia-de-frente-mini.jpg', null, 'dourada', 1, 1, true, false),
+  ('o-ultimo-transe', 'O último transe', 'Júlio César de Barros', 'Carvão', 'Carvão sobre papel sulfite', '21 × 29,7 cm (A4)', 'Desenho em carvão de uma figura de chapéu com charuto, garrafa e bengala.', null, 'image', 'assets/o-ultimo-transe.jpg', 'assets/o-ultimo-transe-mini.jpg', null, 'dourada', 2, 2, true, false),
+  ('ori-prospero', 'Orí próspero', 'Júlio César de Barros', 'Aquarela', 'Aquarela sobre papel sulfite', '21 × 29,7 cm (A4)', 'Aquarela com um rosto azul sob uma forma amarela e verde.', null, 'image', 'assets/ori-prospero.jpg', 'assets/ori-prospero-mini.jpg', null, 'dourada', 3, 3, true, false),
+  ('provisoria', 'Funk psicodélico. JCDAVP', 'Júlio César de Barros', 'Vídeo', null, null, null, null, 'video', null, null, 'L3WFaYNu1Bo', 'dourada', 4, 4, true, false)
+) as initial(id, title, artist, category, technique, dimensions, alt, description, media_type, image_url, thumbnail_url, youtube_video_id, frame_type, display_order, gallery_slot, published, provisional)
 where not exists (select 1 from jcdavp_private.seed_runs where name = 'initial')
 on conflict do nothing;
 insert into jcdavp_private.seed_runs values ('initial') on conflict do nothing;

@@ -411,8 +411,14 @@ export async function buildArchitecture(scene, THREE, works, mobile) {
 
   for (const [index, station] of stations.entries()) {
     const work = works[index];
-    const { wall: [x, z, rotation], size: [width, height] } = station;
+    const { wall: [x, z, rotation], size: [maxWidth, maxHeight] } = station;
     const frame = work?.frameType || station.frame;
+    const texture = textures[index];
+    const ratio = texture ? texture.image.width / texture.image.height : maxWidth / maxHeight;
+    const fittedWidth = Math.min(maxWidth, maxHeight * ratio);
+    const fittedHeight = Math.min(maxHeight, maxWidth / ratio);
+    const width = frame === 'dourada' ? fittedWidth : maxWidth;
+    const height = frame === 'dourada' ? fittedHeight : maxHeight;
     const group = new THREE.Group();
     group.position.set(x, 1.68, z);
     group.rotation.y = rotation;
@@ -432,8 +438,6 @@ export async function buildArchitecture(scene, THREE, works, mobile) {
         }
       }
     }
-    const texture = textures[index];
-    const ratio = texture ? texture.image.width / texture.image.height : width / height;
     const pictureWidth = Math.min(width, height * ratio);
     const pictureHeight = Math.min(height, width / ratio);
     if (frame !== 'ornamentada') box(group, [0, 0, .055], [width, height, .025], material('#312a25'));

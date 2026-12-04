@@ -165,3 +165,23 @@ body:has(dialog[open]){overflow:hidden}
 .video-screen button{position:relative}
 .video-note{font-size:.9rem;padding-top:.65rem}
 .video-note a{text-decoration:underline}
+
+[data-frame=dourada]{--frame-gold:ridge clamp(5px,1vw,12px) #b38a47}
+.hero-figure[data-frame=dourada] .hero-art img,
+.project-card[data-frame=dourada] .project-image img,
+#work-dialog[data-frame=dourada] .work-image img,
+#work-dialog[data-frame=dourada] .video-screen{
+  border:var(--frame-gold);
+  box-shadow:0 0 0 1px #d1ae67,0 0 0 3px #583917,0 .5rem 1rem #0007;
+}
+.hero-figure[data-frame=dourada] .hero-art img{
+  width:auto;height:86%;max-width:88%;object-fit:contain;
+}
+.project-card[data-frame=dourada] .project-image img{
+  position:static;width:auto;height:80%;max-width:86%;object-fit:contain;
+}
+.project-card[data-frame=dourada] .project-image{background:var(--ink)}
+.project-card[data-frame=dourada][data-media=video] .project-image img{
+  width:84%;height:auto;max-height:80%;aspect-ratio:16/9;object-fit:cover;
+}
+#work-dialog[data-frame=dourada] .video-screen img{border:0;box-shadow:none}
